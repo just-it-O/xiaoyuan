@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>申请商家 - 校园下单网站</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">校园下单</div>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="index.html#products">商品</a></li>
+                <li><a href="index.html#cart">购物车</a></li>
+                <li id="loginBtn"><a href="login.html">登录/注册</a></li>
+                <li id="userMenu" class="hidden">
+                    <span id="username">用户名</span>
+                    <div class="dropdown">
+                        <a href="user.html">个人中心</a>
+                        <a href="apply-merchant.html">申请商家</a>
+                        <a href="#" onclick="logout()">退出登录</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <h2>申请商家</h2>
+            
+            <div class="merchant-info">
+                <h3>商家说明</h3>
+                <p>成为商家后，您可以在平台上发布商品并销售给校园内的学生。</p>
+                <p><strong>注意事项：</strong></p>
+                <ul>
+                    <li>成为商家需要支付50元/年的平台使用费</li>
+                    <li>申请提交后，需要等待管理员审核</li>
+                    <li>审核通过并支付费用后，您将获得商家权限</li>
+                    <li>商家需要自行配送商品到学生寝室</li>
+                </ul>
+            </div>
+            
+            <form id="merchantApplyForm">
+                <div class="form-group">
+                    <label for="storeName">店铺名称</label>
+                    <input type="text" id="storeName" placeholder="请输入店铺名称" required>
+                </div>
+                <div class="form-group">
+                    <label for="storeDescription">店铺描述</label>
+                    <textarea id="storeDescription" placeholder="请简要描述您的店铺和经营内容" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="contactPerson">联系人</label>
+                    <input type="text" id="contactPerson" placeholder="请输入联系人姓名" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactPhone">联系电话</label>
+                    <input type="tel" id="contactPhone" placeholder="请输入联系电话" required>
+                </div>
+                <div class="form-group">
+                    <label for="businessLicense">营业执照（上传图片地址）</label>
+                    <input type="text" id="businessLicense" placeholder="请输入营业执照图片地址" required>
+                    <small>注：实际项目中应支持文件上传，这里仅作为演示</small>
+                </div>
+                <div class="form-group">
+                    <label for="address">店铺地址</label>
+                    <input type="text" id="address" placeholder="请输入店铺详细地址" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn">提交申请</button>
+                    <button type="button" id="cancelBtn" class="btn">取消</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>校园便捷购物平台，为师生提供优质的购物体验</p>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <p>邮箱: contact@schoolshop.com</p>
+                <p>电话: 123-4567-8910</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="index.html#products">商品</a></li>
+                    <li><a href="login.html">登录/注册</a></li>
+                    <li><a href="merchant.html">商家中心</a></li>
+                    <li><a href="admin.html">管理员登录</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 校园下单网站 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="apply-merchant.js"></script>
+</body>
+</html>

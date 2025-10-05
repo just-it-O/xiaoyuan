@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园下单网站 - 购物车</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .cart-header h1 {
+            margin: 0;
+            color: #2d3748;
+        }
+        
+        .cart-header .continue-shopping {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        .continue-shopping:hover {
+            color: #3182ce;
+        }
+        
+        .cart-items {
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            display: flex;
+            padding: 20px 0;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background-color 0.3s;
+        }
+        
+        .cart-item:hover {
+            background-color: #f7fafc;
+        }
+        
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .cart-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .cart-item-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 0;
+        }
+        
+        .cart-item-merchant {
+            font-size: 14px;
+            color: #718096;
+            margin-top: 5px;
+        }
+        
+        .cart-item-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e53e3e;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            margin-right: 30px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #f7fafc;
+        }
+        
+        .quantity-value {
+            width: 50px;
+            text-align: center;
+            padding: 5px 0;
+            font-size: 16px;
+        }
+        
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #4a5568;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .remove-btn:hover {
+            color: #e53e3e;
+        }
+        
+        .cart-summary {
+            background-color: #f7fafc;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .cart-summary h2 {
+            margin: 0 0 20px 0;
+            color: #2d3748;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .summary-row:last-child {
+            border-bottom: none;
+            padding-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .summary-label {
+            color: #4a5568;
+        }
+        
+        .summary-value {
+            color: #2d3748;
+        }
+        
+        .summary-row:last-child .summary-value {
+            color: #e53e3e;
+        }
+        
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+        
+        .payment-methods h3 {
+            margin: 0 0 15px 0;
+            color: #2d3748;
+        }
+        
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: #4a5568;
+        }
+        
+        .payment-option.selected {
+            border-color: #3182ce;
+            background-color: #ebf8ff;
+        }
+        
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .payment-option label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .payment-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+        }
+        
+        .checkout-btn {
+            background-color: #e53e3e;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #c53030;
+        }
+        
+        .checkout-btn:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+            color: #4a5568;
+        }
+        
+        .empty-cart h2 {
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        .empty-cart p {
+            margin-bottom: 30px;
+        }
+        
+        .go-shopping-btn {
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .go-shopping-btn:hover {
+            background-color: #2c5aa0;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-container {
+                padding: 10px;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .cart-item-image {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .cart-item-header {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cart-item-price {
+                margin-top: 10px;
+            }
+            
+            .cart-item-actions {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .quantity-control {
+                margin-right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <a href="index.html">校园下单网站</a>
+        </div>
+        <div class="navbar-menu">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">分类</a>
+                    <div class="dropdown-menu">
+                        <a href="index.html">全部商品</a>
+                        <a href="index.html">零食饮料</a>
+                        <a href="index.html">生活用品</a>
+                        <a href="index.html">学习用品</a>
+                    </div>
+                </li>
+                <li><a href="cart.html">购物车</a></li>
+            </ul>
+        </div>
+        <div class="navbar-user">
+            <a href="login.html" id="loginBtn" class="btn-primary">登录/注册</a>
+            <div id="userMenu" class="hidden">
+                <span id="username"></span>
+                <div class="user-dropdown">
+                    <a href="user.html">个人中心</a>
+                    <a href="javascript:void(0);" id="logoutBtn">退出登录</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 购物车内容 -->
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1>我的购物车</h1>
+            <a href="index.html" class="continue-shopping">继续购物 →</a>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+            <!-- 购物车商品将通过JavaScript动态加载 -->
+        </div>
+
+        <div id="cartSummary" class="cart-summary hidden">
+            <h2>订单摘要</h2>
+            <div class="summary-row">
+                <span class="summary-label">商品总计</span>
+                <span class="summary-value" id="subtotal">¥0.00</span>
+            </div>
+            <div class="summary-row">
+                <span class="summary-label">配送费</span>
+                <span class="summary-value">免费</span>
+            </div>
+            <div class="summary-row">
+                <span class="summary-label">总计</span>
+                <span class="summary-value" id="total">¥0.00</span>
+            </div>
+        </div>
+
+        <div id="paymentMethods" class="payment-methods hidden">
+            <h3>选择支付方式</h3>
+            <div class="payment-options">
+                <div class="payment-option selected">
+                    <input type="radio" id="wechat" name="payment" value="wechat" checked>
+                    <label for="wechat">
+                        <img src="https://res.wx.qq.com/a/wx_fed/assets/res/NTI4MWU5.ico" alt="微信支付" class="payment-icon">
+                        微信支付
+                    </label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="alipay" name="payment" value="alipay">
+                    <label for="alipay">
+                        <img src="https://t.alipayobjects.com/images/rmsweb/T1HHFgXXVeXXXXXXXX.png" alt="支付宝" class="payment-icon">
+                        支付宝
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div id="checkoutSection" class="hidden">
+            <button id="checkoutBtn" class="checkout-btn">提交订单</button>
+        </div>
+
+        <div id="emptyCart" class="empty-cart hidden">
+            <h2>购物车还是空的</h2>
+            <p>快去挑选喜欢的商品吧！</p>
+            <a href="index.html" class="go-shopping-btn">立即购物</a>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>校园下单网站是一个为学生提供便捷购物体验的平台。</p>
+            </div>
+            <div class="footer-section">
+                <h3>联系方式</h3>
+                <p>邮箱：support@schoolshop.com</p>
+                <p>电话：123-4567-8910</p>
+            </div>
+            <div class="footer-section">
+                <h3>版权信息</h3>
+                <p>&copy; 2023 校园下单网站 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

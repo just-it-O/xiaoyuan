@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录/注册 - 校园下单网站</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">校园下单</div>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="index.html#products">商品</a></li>
+                <li><a href="index.html#cart">购物车</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <h2 id="formTitle">用户登录</h2>
+            
+            <div id="loginForm" class="form-content">
+                <div class="form-group">
+                    <label for="loginUsername">用户名</label>
+                    <input type="text" id="loginUsername" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginRole">登录角色</label>
+                    <select id="loginRole" required>
+                        <option value="user">普通用户</option>
+                        <option value="merchant">商家</option>
+                        <option value="admin">管理员</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" id="loginBtn" class="btn">登录</button>
+                    <button type="button" id="switchToRegisterBtn" class="btn">注册账号</button>
+                </div>
+            </div>
+            
+            <div id="registerForm" class="form-content hidden">
+                <div class="form-group">
+                    <label for="registerUsername">用户名</label>
+                    <input type="text" id="registerUsername" placeholder="请设置用户名" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input type="password" id="registerPassword" placeholder="请设置密码" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">确认密码</label>
+                    <input type="password" id="confirmPassword" placeholder="请再次输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">手机号码</label>
+                    <input type="tel" id="registerPhone" placeholder="请输入手机号码" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" id="registerBtn" class="btn">注册</button>
+                    <button type="button" id="switchToLoginBtn" class="btn">返回登录</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>校园便捷购物平台，为师生提供优质的购物体验</p>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <p>邮箱: contact@schoolshop.com</p>
+                <p>电话: 123-4567-8910</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="index.html#products">商品</a></li>
+                    <li><a href="login.html">登录/注册</a></li>
+                    <li><a href="merchant.html">商家中心</a></li>
+                    <li><a href="admin.html">管理员登录</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 校园下单网站 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="login.js"></script>
+</body>
+</html>

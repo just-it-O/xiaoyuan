@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园下单网站</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">校园下单</div>
+            <ul>
+                <li><a href="#home">首页</a></li>
+                <li><a href="#products">商品</a></li>
+                <li><a href="#cart">购物车</a></li>
+                <li id="loginBtn"><a href="login.html">登录/注册</a></li>
+                <li id="userMenu" class="hidden">
+                    <span id="username">用户名</span>
+                    <div class="dropdown">
+                        <a href="user.html">个人中心</a>
+                        <a href="apply-merchant.html">申请商家</a>
+                        <a href="#" onclick="logout()">退出登录</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="banner">
+                <h1>校园便捷购物平台</h1>
+                <p>足不出户，轻松购物，配送到寝</p>
+                <a href="#products" class="btn">立即选购</a>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">
+                    <h3>便捷下单</h3>
+                    <p>线上选购，一键下单，快速送达</p>
+                </div>
+                <div class="feature-item">
+                    <h3>安全支付</h3>
+                    <p>微信支付、支付宝支付，安全便捷</p>
+                </div>
+                <div class="feature-item">
+                    <h3>优质服务</h3>
+                    <p>商家配送到寝，贴心服务</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="products">
+            <h2>热门商品</h2>
+            <div class="product-list" id="productList">
+                <!-- 商品列表将通过JavaScript动态生成 -->
+            </div>
+        </section>
+
+        <section id="cart" class="hidden">
+            <h2>购物车</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- 购物车商品将通过JavaScript动态生成 -->
+            </div>
+            <div class="cart-summary">
+                <p>总价: ¥<span id="totalPrice">0</span></p>
+                <button id="checkoutBtn" class="btn">去结算</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>校园便捷购物平台，为师生提供优质的购物体验</p>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <p>邮箱: contact@schoolshop.com</p>
+                <p>电话: 123-4567-8910</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#products">商品</a></li>
+                    <li><a href="login.html">登录/注册</a></li>
+                    <li><a href="merchant.html">商家中心</a></li>
+                    <li><a href="admin.html">管理员登录</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 校园下单网站 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
